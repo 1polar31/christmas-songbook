@@ -1,0 +1,736 @@
+[
+{
+"id": "angels-realms",
+"t": "Angels from the Realms of Glory",
+"by": "Words: James Montgomery, 1816",
+"art": "angel",
+"k": "s",
+"first": [
+"Angels from the realms of glory"
+]
+},
+{
+"id": "angels-we-have-heard",
+"t": "Angels We Have Heard on High",
+"by": "Traditional French carol",
+"art": "angel",
+"k": "s",
+"first": [
+"Angels we have heard on high"
+]
+},
+{
+"id": "angel-gabriel",
+"t": "The Angel Gabriel from Heaven Came",
+"by": "Traditional Basque carol",
+"art": "angel",
+"k": "s",
+"first": [
+"The angel Gabriel from heaven came",
+"The angel Gabriel from heav'n came"
+]
+},
+{
+"id": "as-with-gladness",
+"t": "As with Gladness Men of Old",
+"by": "Words: William Chatterton Dix, 1859",
+"art": "crown",
+"k": "s",
+"first": [
+"As with gladness men of old"
+]
+},
+{
+"id": "away-in-a-manger",
+"t": "Away in a Manger",
+"by": "Words: anonymous, 1880s",
+"art": "manger",
+"k": "s",
+"first": [
+"Away in a manger, no crib for a bed",
+"Away in a manger, no crib for his bed"
+]
+},
+{
+"id": "brightest-and-best",
+"t": "Brightest and Best",
+"by": "Words: Reginald Heber, 1811",
+"art": "star",
+"k": "s",
+"first": [
+"Brightest and best of the sons of the morning"
+]
+},
+{
+"id": "bring-a-torch",
+"t": "Bring a Torch, Jeannette, Isabella",
+"by": "Traditional French carol",
+"art": "candle",
+"k": "s",
+"first": [
+"Bring a torch, Jeannette, Isabella",
+"Bring a torch, Jeanette, Isabella"
+]
+},
+{
+"id": "come-thou-long-expected",
+"t": "Come, Thou Long-Expected Jesus",
+"by": "Words: Charles Wesley, 1744 (Advent hymn)",
+"art": "candle",
+"k": "s",
+"adv": 1,
+"first": [
+"Come, thou long expected Jesus",
+"Come, thou long-expected Jesus"
+]
+},
+{
+"id": "coventry-carol",
+"t": "Coventry Carol (Lully, Lullay)",
+"by": "English carol, 16th century",
+"art": "moon",
+"k": "s",
+"first": [
+"Lully, lullay, thou little tiny child",
+"Lully, lulla, thou little tiny child"
+]
+},
+{
+"id": "deck-the-halls",
+"t": "Deck the Halls",
+"by": "Welsh tune; words by Thomas Oliphant, 1862",
+"art": "holly",
+"k": "f",
+"first": [
+"Deck the halls with boughs of holly",
+"Deck the hall with boughs of holly"
+]
+},
+{
+"id": "ding-dong",
+"t": "Ding Dong Merrily on High",
+"by": "Words: George Ratcliffe Woodward, 1924",
+"art": "bells",
+"k": "s",
+"first": [
+"Ding dong merrily on high",
+"Ding dong! merrily on high"
+]
+},
+{
+"id": "far-far-away",
+"t": "Far, Far Away on Judea's Plains",
+"by": "Words & music: John Menzies Macfarlane, 1869",
+"art": "sheep",
+"k": "s",
+"first": [
+"Far, far away on Judea's plains"
+],
+"fallback": "church"
+},
+{
+"id": "friendly-beasts",
+"t": "The Friendly Beasts",
+"by": "Traditional French carol",
+"art": "sheep",
+"k": "s",
+"first": [
+"Jesus our brother, kind and good",
+"Jesus, our brother, strong and good"
+]
+},
+{
+"id": "gentle-mary",
+"t": "Gentle Mary Laid Her Child",
+"by": "Words: Joseph Simpson Cook, 1919",
+"art": "manger",
+"k": "s",
+"first": [
+"Gentle Mary laid her child"
+]
+},
+{
+"id": "god-rest-ye",
+"t": "God Rest Ye Merry, Gentlemen",
+"by": "Traditional English carol",
+"art": "church",
+"k": "s",
+"first": [
+"God rest you merry, gentlemen",
+"God rest ye merry, gentlemen"
+]
+},
+{
+"id": "go-tell-it",
+"t": "Go, Tell It on the Mountain",
+"by": "African American spiritual",
+"art": "star",
+"k": "s",
+"first": [
+"Go, tell it on the mountain",
+"While shepherds kept their watching"
+]
+},
+{
+"id": "good-christian-men",
+"t": "Good Christian Men, Rejoice",
+"by": "Medieval carol (In dulci jubilo)",
+"art": "notes",
+"k": "s",
+"first": [
+"Good Christian men, rejoice",
+"Good Christian friends, rejoice"
+]
+},
+{
+"id": "good-king-wenceslas",
+"t": "Good King Wenceslas",
+"by": "Words: John Mason Neale, 1853",
+"art": "snowflake",
+"k": "f",
+"first": [
+"Good King Wenceslas looked out",
+"Good King Wenceslas look'd out"
+]
+},
+{
+"id": "hark-herald",
+"t": "Hark! The Herald Angels Sing",
+"by": "Charles Wesley, 1739; music by Felix Mendelssohn",
+"art": "angel",
+"k": "s",
+"first": [
+"Hark! the herald angels sing",
+"Hark, the herald angels sing"
+]
+},
+{
+"id": "wassail",
+"t": "Here We Come A-Wassailing (The Wassail Song)",
+"by": "Traditional English carol",
+"art": "mug",
+"k": "f",
+"first": [
+"Here we come a-wassailing",
+"Here we come a wassailing"
+]
+},
+{
+"id": "huron-carol",
+"t": "The Huron Carol ('Twas in the Moon of Wintertime)",
+"by": "Attributed to Jean de Brébeuf, c. 1642",
+"art": "moon",
+"k": "s",
+"first": [
+"'Twas in the moon of wintertime",
+"Twas in the moon of winter time"
+]
+},
+{
+"id": "i-heard-the-bells",
+"t": "I Heard the Bells on Christmas Day",
+"by": "Words: Henry Wadsworth Longfellow, 1863",
+"art": "bells",
+"k": "s",
+"first": [
+"I heard the bells on Christmas Day"
+]
+},
+{
+"id": "i-saw-three-ships",
+"t": "I Saw Three Ships",
+"by": "Traditional English carol",
+"art": "ship",
+"k": "f",
+"first": [
+"I saw three ships come sailing in"
+]
+},
+{
+"id": "bleak-midwinter",
+"t": "In the Bleak Midwinter",
+"by": "Words: Christina Rossetti, 1872",
+"art": "snowflake",
+"k": "s",
+"first": [
+"In the bleak midwinter"
+]
+},
+{
+"id": "infant-holy",
+"t": "Infant Holy, Infant Lowly",
+"by": "Traditional Polish carol",
+"art": "manger",
+"k": "s",
+"first": [
+"Infant holy, infant lowly"
+]
+},
+{
+"id": "it-came-upon",
+"t": "It Came Upon the Midnight Clear",
+"by": "Words: Edmund Hamilton Sears, 1849",
+"art": "angel",
+"k": "s",
+"first": [
+"It came upon the midnight clear"
+]
+},
+{
+"id": "apple-tree",
+"t": "Jesus Christ the Apple Tree",
+"by": "Anonymous, 1761",
+"art": "tree",
+"k": "s",
+"first": [
+"The tree of life my soul hath seen"
+]
+},
+{
+"id": "jingle-bells",
+"t": "Jingle Bells",
+"by": "Words & music: James Lord Pierpont, 1857",
+"art": "sleigh",
+"k": "f",
+"first": [
+"Dashing through the snow",
+"Jingle bells, jingle bells"
+]
+},
+{
+"id": "jolly-old",
+"t": "Jolly Old Saint Nicholas",
+"by": "Traditional American, 1860s",
+"art": "santa",
+"k": "f",
+"first": [
+"Jolly old Saint Nicholas"
+]
+},
+{
+"id": "joy-to-the-world",
+"t": "Joy to the World",
+"by": "Words: Isaac Watts, 1719",
+"art": "star",
+"k": "s",
+"first": [
+"Joy to the world, the Lord is come"
+]
+},
+{
+"id": "let-all-mortal-flesh",
+"t": "Let All Mortal Flesh Keep Silence",
+"by": "Liturgy of St. James (Advent hymn)",
+"art": "candle",
+"k": "s",
+"adv": 1,
+"first": [
+"Let all mortal flesh keep silence"
+]
+},
+{
+"id": "lo-how-a-rose",
+"t": "Lo, How a Rose E'er Blooming",
+"by": "German carol, 16th century",
+"art": "rose",
+"k": "s",
+"first": [
+"Lo, how a Rose e'er blooming",
+"Lo, how a rose ere blooming"
+]
+},
+{
+"id": "love-came-down",
+"t": "Love Came Down at Christmas",
+"by": "Words: Christina Rossetti, 1885",
+"art": "dove",
+"k": "s",
+"first": [
+"Love came down at Christmas"
+]
+},
+{
+"id": "mary-had-a-baby",
+"t": "Mary Had a Baby",
+"by": "African American spiritual",
+"art": "manger",
+"k": "s",
+"first": [
+"Mary had a baby, yes, Lord",
+"Mary had a baby"
+]
+},
+{
+"id": "o-christmas-tree",
+"t": "O Christmas Tree",
+"by": "Traditional German carol",
+"art": "tree",
+"k": "f",
+"first": [
+"O Christmas tree, O Christmas tree"
+]
+},
+{
+"id": "o-come-all-ye",
+"t": "O Come, All Ye Faithful",
+"by": "Latin hymn (Adeste Fideles)",
+"art": "star",
+"k": "s",
+"first": [
+"O come, all ye faithful, joyful and triumphant",
+"O come, all ye faithful"
+]
+},
+{
+"id": "o-come-emmanuel",
+"t": "O Come, O Come, Emmanuel",
+"by": "Latin hymn, 12th century (Advent hymn)",
+"art": "candle",
+"k": "s",
+"adv": 1,
+"first": [
+"O come, O come, Emmanuel, and ransom captive Israel",
+"O come, O come, Emmanuel"
+]
+},
+{
+"id": "o-holy-night",
+"t": "O Holy Night",
+"by": "Music: Adolphe Adam, 1847",
+"art": "star",
+"k": "s",
+"first": [
+"O holy night, the stars are brightly shining",
+"O holy night! the stars are brightly shining"
+]
+},
+{
+"id": "o-little-town",
+"t": "O Little Town of Bethlehem",
+"by": "Words: Phillips Brooks, 1868",
+"art": "church",
+"k": "s",
+"first": [
+"O little town of Bethlehem"
+]
+},
+{
+"id": "fathers-love",
+"t": "Of the Father's Love Begotten",
+"by": "Aurelius Prudentius, 4th century",
+"art": "star",
+"k": "s",
+"first": [
+"Of the Father's love begotten"
+]
+},
+{
+"id": "on-this-day",
+"t": "On This Day Earth Shall Ring",
+"by": "From Piae Cantiones, 1582",
+"art": "notes",
+"k": "s",
+"first": [
+"On this day earth shall ring"
+]
+},
+{
+"id": "once-in-royal",
+"t": "Once in Royal David's City",
+"by": "Words: Cecil Frances Alexander, 1848",
+"art": "manger",
+"k": "s",
+"first": [
+"Once in royal David's city"
+]
+},
+{
+"id": "patapan",
+"t": "Patapan",
+"by": "Burgundian carol by Bernard de La Monnoye",
+"art": "drum",
+"k": "f",
+"first": [
+"Willie, take your little drum",
+"Willie, bring your little drum"
+]
+},
+{
+"id": "people-look-east",
+"t": "People, Look East",
+"by": "Words: Eleanor Farjeon, 1928 (Advent carol)",
+"art": "candle",
+"k": "s",
+"adv": 1,
+"first": [
+"People, look east, the time is near",
+"People, look east"
+]
+},
+{
+"id": "rise-up-shepherd",
+"t": "Rise Up, Shepherd, and Follow",
+"by": "African American spiritual",
+"art": "sheep",
+"k": "s",
+"first": [
+"There's a star in the East on Christmas morn",
+"There's a star in the east"
+]
+},
+{
+"id": "see-amid",
+"t": "See Amid the Winter's Snow",
+"by": "Words: Edward Caswall, 1851",
+"art": "snowflake",
+"k": "s",
+"first": [
+"See amid the winter's snow",
+"See, amid the winter's snow"
+]
+},
+{
+"id": "silent-night",
+"t": "Silent Night",
+"by": "Joseph Mohr & Franz Xaver Gruber, 1818",
+"art": "moon",
+"k": "s",
+"first": [
+"Silent night, holy night, all is calm, all is bright",
+"Silent night, holy night"
+]
+},
+{
+"id": "sussex-carol",
+"t": "Sussex Carol (On Christmas Night)",
+"by": "Traditional English carol",
+"art": "church",
+"k": "s",
+"first": [
+"On Christmas night all Christians sing"
+]
+},
+{
+"id": "first-noel",
+"t": "The First Noel",
+"by": "Traditional English carol",
+"art": "star",
+"k": "s",
+"first": [
+"The first Noel the angel did say",
+"The first Nowell the angel did say"
+]
+},
+{
+"id": "holly-and-ivy",
+"t": "The Holly and the Ivy",
+"by": "Traditional English carol",
+"art": "holly",
+"k": "s",
+"first": [
+"The holly and the ivy"
+]
+},
+{
+"id": "song-in-the-air",
+"t": "There's a Song in the Air",
+"by": "Words: Josiah Gilbert Holland, 1872",
+"art": "star",
+"k": "s",
+"first": [
+"There's a song in the air"
+]
+},
+{
+"id": "thou-didst-leave",
+"t": "Thou Didst Leave Thy Throne",
+"by": "Words: Emily E. S. Elliott, 1864",
+"art": "crown",
+"k": "s",
+"first": [
+"Thou didst leave thy throne and thy kingly crown"
+]
+},
+{
+"id": "unto-us-a-boy",
+"t": "Unto Us a Boy Is Born",
+"by": "From Piae Cantiones, 1582",
+"art": "manger",
+"k": "s",
+"first": [
+"Unto us a boy is born"
+]
+},
+{
+"id": "up-on-the-housetop",
+"t": "Up on the Housetop",
+"by": "Words & music: Benjamin Hanby, 1864",
+"art": "reindeer",
+"k": "f",
+"first": [
+"Up on the housetop reindeer pause",
+"Up on the house top reindeer pause"
+]
+},
+{
+"id": "we-three-kings",
+"t": "We Three Kings",
+"by": "Words & music: John Henry Hopkins Jr., 1857",
+"art": "crown",
+"k": "s",
+"first": [
+"We three kings of Orient are"
+]
+},
+{
+"id": "we-wish-you",
+"t": "We Wish You a Merry Christmas",
+"by": "Traditional English carol",
+"art": "gift",
+"k": "f",
+"first": [
+"We wish you a merry Christmas"
+]
+},
+{
+"id": "what-child",
+"t": "What Child Is This?",
+"by": "Words: William Chatterton Dix, 1865; tune: Greensleeves",
+"art": "manger",
+"k": "s",
+"first": [
+"What child is this, who, laid to rest",
+"What child is this"
+]
+},
+{
+"id": "while-shepherds",
+"t": "While Shepherds Watched Their Flocks",
+"by": "Words: Nahum Tate, 1700",
+"art": "sheep",
+"k": "s",
+"first": [
+"While shepherds watched their flocks by night"
+]
+},
+{
+"id": "twelve-days",
+"t": "The Twelve Days of Christmas",
+"by": "Traditional English carol",
+"art": "gift",
+"k": "f",
+"first": [
+"On the first day of Christmas",
+"The twelve days of Christmas"
+]
+},
+{
+"id": "christmas-is-coming",
+"t": "Christmas Is Coming",
+"by": "Traditional English round",
+"art": "gingerbread",
+"k": "f",
+"first": [
+"Christmas is coming, the goose is getting fat"
+]
+},
+{
+"id": "for-unto-us",
+"t": "For unto Us a Child Is Born",
+"by": "From Handel's Messiah, 1741 (Isaiah 9:6)",
+"art": "star",
+"k": "s",
+"first": [
+"For unto us a child is born"
+]
+},
+{
+"id": "hallelujah",
+"t": "Hallelujah Chorus",
+"by": "From Handel's Messiah, 1741",
+"art": "notes",
+"k": "s",
+"first": [
+"Hallelujah! for the Lord God omnipotent reigneth",
+"Hallelujah"
+]
+},
+{
+"id": "stille-nacht",
+"t": "Stille Nacht, heilige Nacht",
+"en": "Silent Night",
+"by": "Text: Joseph Mohr, 1818; Melodie: Franz Xaver Gruber",
+"art": "moon",
+"k": "s",
+"de": 1,
+"first": [
+"Stille Nacht, heilige Nacht, alles schläft, einsam wacht",
+"Stille Nacht, heilige Nacht"
+]
+},
+{
+"id": "o-tannenbaum",
+"t": "O Tannenbaum",
+"en": "O Christmas Tree",
+"by": "Text: Ernst Anschütz, 1824",
+"art": "tree",
+"k": "f",
+"de": 1,
+"first": [
+"O Tannenbaum, o Tannenbaum, wie treu sind deine Blätter",
+"O Tannenbaum"
+]
+},
+{
+"id": "kling-glockchen",
+"t": "Kling, Glöckchen",
+"en": "Ring, Little Bell",
+"by": "Text: Karl Enslin, 1854",
+"art": "bells",
+"k": "f",
+"de": 1,
+"first": [
+"Kling, Glöckchen, klingelingeling",
+"Kling Glöckchen"
+]
+},
+{
+"id": "es-ist-ein-ros",
+"t": "Es ist ein Ros entsprungen",
+"en": "Lo, How a Rose E'er Blooming",
+"by": "Deutsches Lied, 16. Jh.; Satz: Michael Praetorius, 1609",
+"art": "rose",
+"k": "s",
+"de": 1,
+"first": [
+"Es ist ein Ros entsprungen",
+"Es ist ein Ros' entsprungen"
+]
+},
+{
+"id": "ihr-kinderlein",
+"t": "Ihr Kinderlein, kommet",
+"en": "O Come, Little Children",
+"by": "Text: Christoph von Schmid, 1798",
+"art": "manger",
+"k": "s",
+"de": 1,
+"first": [
+"Ihr Kinderlein, kommet, o kommet doch all",
+"Ihr Kinderlein, kommet"
+]
+},
+{
+"id": "o-du-frohliche",
+"t": "O du fröhliche",
+"en": "O How Joyfully",
+"by": "Text: Johannes Daniel Falk, 1816",
+"art": "candle",
+"k": "s",
+"de": 1,
+"first": [
+"O du fröhliche, o du selige",
+"O du fröhliche"
+]
+}
+]

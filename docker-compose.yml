@@ -1,0 +1,14 @@
+services:
+  songbook:
+    build: .
+    container_name: christmas-songbook
+    restart: unless-stopped
+    ports:
+      - "8095:8080"          # open http://<server>:8095
+    environment:
+      SONGBOOK_PIN: "${SONGBOOK_PIN:-}"   # set this in a .env file next to this one
+    volumes:
+      - songbook-data:/data   # songs your family adds live here
+
+volumes:
+  songbook-data:
