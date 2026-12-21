@@ -31,25 +31,80 @@
   }
 
   /* ---------- lyrics parsing for songs your family adds ---------- */
+  /* Section labels people paste from lyric sites: [Verse 1], [Pre-Chorus], [Chorus], [Bridge], [Outro] ...
+     Also works with "Chorus:" at the start of a verse, or (Chorus) in parentheses. */
+  var PARTS = {
+    'verse': 'Verse', 'strophe': 'Verse', 'chorus': 'Chorus', 'refrain': 'Chorus', 'kehrvers': 'Chorus',
+    'pre-chorus': 'Pre-Chorus', 'prechorus': 'Pre-Chorus', 'pre chorus': 'Pre-Chorus',
+    'post-chorus': 'Post-Chorus', 'postchorus': 'Post-Chorus', 'post chorus': 'Post-Chorus',
+    'bridge': 'Bridge', 'outro': 'Outro', 'intro': 'Intro', 'hook': 'Hook', 'interlude': 'Interlude',
+    'tag': 'Tag', 'coda': 'Coda', 'ending': 'Ending', 'spoken': 'Spoken', 'instrumental': 'Instrumental'
+  };
+  function partOf(raw, loose) {
+    var t = String(raw).toLowerCase().replace(/\s*[x×]\s*\d+\s*$/, '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    var num = null, m = t.match(/^(.*?)\s*(\d{1,2})$/);
+    if (m && m[1]) { t = m[1].trim(); num = +m[2]; }
+    t = t.replace(/^(final|last|first|repeat)\s+/, '');
+    if (PARTS[t]) return { type: PARTS[t], num: num };
+    if (loose) return null;
+    return { type: raw.replace(/\s+/g, ' ').trim().replace(/^./, function (c) { return c.toUpperCase(); }), num: null };
+  }
+  function labelLine(line) {
+    var m = line.match(/^\[\s*([^\]:]+?)\s*(?::[^\]]*)?\]\s*$/);            /* [Verse 1] or [Chorus: Mariah] */
+    if (m) return { part: partOf(m[1], false), rest: '' };
+    m = line.match(/^\(\s*([^):]+?)\s*(?::[^)]*)?\)\s*$/);                   /* (Chorus) */
+    if (m) { var p = partOf(m[1], true); if (p) return { part: p, rest: '' }; }
+    m = line.match(/^((?:pre-?\s?|post-?\s?)?chorus|refrain|kehrvers|verse\s*\d{0,2}|bridge|outro|intro|hook|strophe\s*\d{0,2})\s*:\s*(.*)$/i); /* Chorus: ... */
+    if (m) return { part: partOf(m[1], true), rest: m[2] };
+    m = line.match(/^((?:pre-?\s?|post-?\s?)?chorus|refrain|kehrvers|verse\s*\d{1,2}|bridge|outro|intro)(\s*[x×]\s*\d+)?\.?$/i); /* Chorus (alone) */
+    if (m) return { part: partOf(m[1], true), rest: '' };
+    return null;
+  }
   function parseLyrics(text) {
-    var blocks = String(text || '').replace(/\r/g, '').split(/\n[ \t]*\n/).map(function (b) {
-      return b.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
-    }).filter(function (b) { return b.length; });
-    var out = [], seen = {};
-    blocks.forEach(function (b) {
-      var isChorus = false;
-      var m = b[0].match(/^\[?\s*(chorus|refrain|kehrvers)\s*\]?\s*[:.\-]?\s*(.*)$/i);
-      if (m) {
-        isChorus = true;
-        b = m[2] ? [m[2]].concat(b.slice(1)) : b.slice(1);
-        if (!b.length) { if (out.some(function (v) { return v.c; })) out.push({ r: 1 }); return; }
+    var lines = String(text || '').replace(/\r/g, '').split('\n');
+    var blocks = [], cur = null, labelled = false, heard = {};
+    function close() {
+      if (cur && (cur.lines.length || cur.part)) { blocks.push(cur); if (cur.part && cur.lines.length) heard[cur.part.type] = 1; }
+      cur = null;
+    }
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      var lab = line ? labelLine(line) : null;
+      if (lab && lab.part) {
+        close(); labelled = true;
+        cur = { part: lab.part, lines: lab.rest ? [lab.rest] : [] };
+        return;
       }
-      b[0] = b[0].replace(/^\(?\d{1,2}[.)]\s*/, '');
-      var key = b.join('\n').toLowerCase();
-      if (seen[key] != null) { out[seen[key]].c = true; out.push({ r: 1 }); return; }
-      seen[key] = out.length;
-      out.push({ c: isChorus, l: b });
+      if (!line) {                     /* blank line ends a part; a new label waits for its words */
+        if (cur && (cur.lines.length || (cur.part && heard[cur.part.type]))) close();
+        return;
+      }
+      if (!cur) cur = { part: null, lines: [] };
+      cur.lines.push(line);
     });
+    close();
+    var out = [], seen = {}, firstLabel = {};
+    blocks.forEach(function (b) {
+      var type = b.part ? b.part.type : null;
+      if (!b.lines.length) {                       /* a label on its own = repeat that part */
+        if (type && type !== 'Verse') out.push(type === 'Chorus' ? { r: 1 } : { r: 1, t: type });
+        return;
+      }
+      var l = b.lines.slice();
+      if (!type) l[0] = l[0].replace(/^\(?\d{1,2}[.)]\s*/, '');
+      var key = (type === 'Verse' ? '' : (type || '')) + '|' + l.join('\n').toLowerCase();
+      if (type && type !== 'Verse' && seen[key] != null) { out.push(type === 'Chorus' ? { r: 1 } : { r: 1, t: type }); return; }
+      if (!labelled) {                             /* no labels: a stanza sung twice is the chorus */
+        var k2 = l.join('\n').toLowerCase();
+        if (seen[k2] != null) { out[seen[k2]].c = true; out.push({ r: 1 }); return; }
+        seen[k2] = out.length;
+      } else seen[key] = out.length;
+      if (type === 'Chorus') out.push({ c: true, l: l });
+      else if (type === 'Verse') out.push(b.part.num ? { l: l, vn: b.part.num } : { l: l });
+      else if (type) { out.push({ t: type, l: l }); firstLabel[type] = 1; }
+      else out.push({ c: false, l: l });
+    });
+    if (labelled) out.labelled = true;
     return out;
   }
 
@@ -80,10 +135,12 @@
   }
   /* Turn a song's verses back into plain text for the edit box. */
   function lyricsToText(v) {
-    return (v || []).map(function (b) {
-      if (b.r) return 'Chorus';
-      return (b.c ? 'Chorus:\n' : '') + b.l.join('\n');
-    }).join('\n\n');
+    var labelled = (v || []).some(function (b) { return b.t || b.vn; });
+    return blocksWithRepeats(v || []).map(function (b) {
+      if (b.r) return '[' + (b.t || 'Chorus') + ']';
+      var head = b.c ? '[Chorus]\n' : b.t ? '[' + b.t + ']\n' : b.vn ? '[Verse ' + b.vn + ']\n' : '';
+      return head + b.l.join('\n');
+    }).join('\n\n') + (labelled ? '' : '');
   }
 
   function rebuild() {
@@ -196,19 +253,28 @@
     if (todayIdx >= 0) return { lit: lit, title: 'Today is the ' + ord[todayIdx] + ' Sunday of Advent', sub: daysTxt };
     var nextIdx = lit < 4 ? lit : -1;
     if (nextIdx >= 0) return { lit: lit, title: ord[nextIdx] + ' Sunday of Advent: ' + fmt(c.sundays[nextIdx]), sub: daysTxt };
-    return { lit: t.getDate() === 24 ? 5 : 4, title: t.getDate() === 24 ? 'It\'s Christmas Eve!' : 'Christmas is almost here', sub: daysTxt };
+    return { lit: 4, title: t.getDate() === 24 ? 'It\'s Christmas Eve!' : 'Christmas is almost here', sub: daysTxt };
+  }
+  function treeSVG() {
+    var spots = [[12, 17], [28, 17], [8, 29], [32, 29], [20, 26], [5, 40], [35, 40], [20, 37]];
+    var candles = spots.map(function (p) {
+      return '<rect x="' + (p[0] - 1) + '" y="' + (p[1] - 5) + '" width="2" height="5" rx=".6" fill="#fff6e6" stroke="#5b3a2e" stroke-width=".5"/>' +
+        '<ellipse class="flame" cx="' + p[0] + '" cy="' + (p[1] - 7) + '" rx="1.3" ry="2.1"/>';
+    }).join('');
+    return '<svg class="treeimg" viewBox="0 0 40 50" aria-hidden="true">' +
+      '<rect x="17.5" y="41" width="5" height="8" rx="1" fill="#8a5a32"/>' +
+      '<path class="boughs" d="M20 5 L31 18 L26 18 L35 30 L29 30 L39 41 L1 41 L11 30 L5 30 L14 18 L9 18 Z" fill="#1f7a4a" stroke="#0f4a2c" stroke-width="1" stroke-linejoin="round"/>' +
+      candles + '<polygon class="tstar" points="20,0.5 21.6,4 25.2,4.2 22.4,6.4 23.4,9.8 20,7.8 16.6,9.8 17.6,6.4 14.8,4.2 18.4,4"/></svg>';
   }
   function renderAdvent() {
     var a = adventInfo(new Date());
-    var colors = ['', '', 'pink', ''];
     var html = '<div class="candles" aria-hidden="true">';
-    for (var i = 0; i < 4; i++) {
-      if (i === 2) html += '<span class="c white' + (a.lit >= 5 ? ' lit' : '') + '"></span>';
-      html += '<span class="c ' + colors[i] + (a.lit > i ? ' lit' : '') + '"></span>';
-    }
+    for (var i = 0; i < 4; i++) html += '<span class="c' + (a.lit > i ? ' lit' : '') + '"></span>';
+    html += '<span class="tree' + (a.lit >= 5 ? ' lit' : '') + '" title="Christmas Day">' + treeSVG() + '</span>';
     html += '</div><div class="txt"><b>' + esc(a.title) + '</b><span>' + esc(a.sub) + '</span></div>';
     $('#advent').innerHTML = html;
   }
+
 
   /* ---------- search ---------- */
   function score(s, qn, toks) {
@@ -319,6 +385,9 @@
 
   /* ---------- song view ---------- */
   function blocksWithRepeats(v) {
+    /* Old-style songs print the chorus once; show "↻ Chorus" after each later verse.
+       Songs with [labels] already spell out their structure, so leave them alone. */
+    if (v.labelled || v.some(function (b) { return b.t || b.vn || (b.r && b.t); })) return v;
     var chorusIdx = -1;
     v.forEach(function (b, i) { if (b.c && chorusIdx < 0) chorusIdx = i; });
     if (chorusIdx < 0) return v;
@@ -332,14 +401,19 @@
     return out;
   }
   function lyricsHTML(v, de) {
-    var plain = v.filter(function (b) { return b.l && !b.c; }).length;
+    var plainCount = v.filter(function (b) { return b.l && !b.c && !b.t; }).length;
+    var showNums = plainCount > 1 || v.some(function (b) { return b.vn; });
     var n = 0, html = '';
     var word = de ? 'Refrain' : 'Chorus';
     blocksWithRepeats(v).forEach(function (b) {
-      if (b.r) { html += '<span class="repeat">↻ ' + word + '</span>'; return; }
+      if (b.r) { html += '<span class="repeat">↻ ' + esc(b.t || word) + '</span>'; return; }
       var lines = b.l.map(esc).join('<br>');
       if (b.c) html += '<div class="verse chorus"><span class="label">' + word + '</span><p>' + lines + '</p></div>';
-      else { n++; html += '<div class="verse">' + (plain > 1 ? '<span class="vn">' + n + '</span>' : '') + '<p>' + lines + '</p></div>'; }
+      else if (b.t) html += '<div class="verse part"><span class="label">' + esc(b.t) + '</span><p>' + lines + '</p></div>';
+      else {
+        n = b.vn || n + 1;
+        html += '<div class="verse">' + (showNums ? '<span class="vn">' + n + '</span>' : '') + '<p>' + lines + '</p></div>';
+      }
     });
     return html;
   }
@@ -436,7 +510,7 @@
       '<form id="songform" novalidate>' +
       '<div class="field"><label for="f-title">Song title</label><input type="text" id="f-title" maxlength="120" required value="' + esc(r.title) + '" placeholder="e.g. Mary, Did You Know?"></div>' +
       '<div class="field"><label for="f-lyrics">Lyrics</label><textarea id="f-lyrics" maxlength="20000" required placeholder="Paste the lyrics here.">' + esc(r.lyrics) + '</textarea>' +
-      '<p class="hint">Leave a blank line between verses. Start a verse with <b>Chorus:</b> to mark the chorus.</p></div>' +
+      '<p class="hint">Leave a blank line between verses. You can label parts like <b>[Verse 1]</b>, <b>[Pre-Chorus]</b>, <b>[Chorus]</b>, <b>[Bridge]</b> or <b>[Outro]</b>; a label with no words under it repeats that part.</p></div>' +
       '<div class="field"><label for="f-by">Written by <span style="font-weight:600;color:var(--ink-soft)">(optional)</span></label><input type="text" id="f-by" maxlength="160" value="' + esc(r.by) + '"></div>' +
       '<div class="field"' + (baseId ? ' hidden' : '') + '><label for="f-sec">Section</label><select id="f-sec"><option value="main">Christmas Songs</option><option value="de"' + (r.de ? ' selected' : '') + '>German Carols</option></select></div>' +
       '<div class="field"' + (baseId ? ' hidden' : '') + '><label for="f-kind">Kind of song</label><select id="f-kind"><option value="f">Festive / fun</option><option value="s"' + (r.kind === 's' ? ' selected' : '') + '>Sacred / Nativity</option></select></div>' +

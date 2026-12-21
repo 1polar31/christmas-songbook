@@ -9,7 +9,7 @@ A family Christmas songbook website for singing together on the four Sundays of 
 - **＋ Add song button:** type a title, paste the lyrics, and the song is filed in alphabetical order with its own number, just like the rest. Songs added this way are saved on the server, so the whole family sees them.
 - **Edit any song:** every song has **✎ Edit lyrics** (or **✎ Write our own lyrics** for songs whose lyrics are on a website). Your family's version replaces that song for everyone and keeps its number; **↺ Restore original** brings the original back.
 - **Filters:** 📖 Lyrics on page, 🔗 Website lyrics, Sacred, Festive, Advent, and songs added or edited by your family
-- A cute drawing for every song, an Advent candle tracker, bigger and smaller text buttons, and works great on phones and TVs
+- A drawing for every song, four Advent candles that light up each Sunday (plus a candle-lit tree on Christmas Day), bigger and smaller text buttons, and works great on phones and TVs
 
 ## Run it on a server (Docker)
 
@@ -64,7 +64,7 @@ The `public/` folder also works on its own as a plain static website. In that mo
 ## How songs are added
 
 1. Tap **＋ Add song**
-2. Type the title and paste the lyrics. Leave a **blank line between verses**, and start a verse with **`Chorus:`** to mark the chorus.
+2. Type the title and paste the lyrics. Leave a **blank line between verses**. Labels pasted from lyric sites work too: `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Bridge]`, `[Outro]` and so on each get their own labeled box, and a label with no words under it (like a second `[Chorus]`) shows "↻ Chorus" instead of printing it again.
 3. Pick a picture or leave it on Auto, then tap **Add to songbook**
 
 The song appears in alphabetical order with a number, and everything after it renumbers automatically. If a link-only song has the same title, the version you added replaces it.
