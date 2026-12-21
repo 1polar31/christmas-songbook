@@ -122,6 +122,8 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 16px 80px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 4px 10px; }
 .section-head h2 { font-family: var(--head); font-weight: 400; font-size: 1.45rem; margin: 0; color: var(--pine); }
 .section-head h2 small { font-family: var(--body); font-size: .9rem; color: var(--ink-soft); margin-left: 6px; }
+.section-head h2 .star { color: var(--gold); }
+.section-note { margin: -6px 4px 10px; color: var(--ink-soft); font-size: .9rem; }
 .section-head .count { font-size: .85rem; color: var(--ink-soft); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .song {

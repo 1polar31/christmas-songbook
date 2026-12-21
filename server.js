@@ -71,6 +71,7 @@ function clean(body) {
     by: str(body.by, 160).trim(),
     art: /^[a-z]{0,20}$/.test(String(body.art || '')) ? String(body.art || '') : '',
     de: !!body.de,
+    core: !!body.core && !body.de,
     kind: body.kind === 's' ? 's' : 'f'
   };
   // base = id of a built-in song this is the family's own version of

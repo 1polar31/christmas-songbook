@@ -3,6 +3,7 @@
 A family Christmas songbook website for singing together on the four Sundays of Advent.
 
 - **165 songs**, sorted alphabetically and **numbered**, so everyone can turn to "No. 47" at the same time
+- **★ The Classics** first (the 64 well-known songs), then **More Christmas Songs**, then the German carols
 - **German Carols** in their own section (Stille Nacht, O Tannenbaum, Kling Glöckchen, Es ist ein Ros entsprungen, Ihr Kinderlein kommet, O du fröhliche)
 - **Search bar** that filters as you type, by title, by number, or by words inside the lyrics ("fa la la" finds Deck the Halls)
 - **Full lyrics** for the public-domain carols. Newer songs that are still under copyright show a button that opens their lyrics online.

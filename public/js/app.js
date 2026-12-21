@@ -124,12 +124,12 @@
     var art = (r.art && window.ART_KEYS.indexOf(r.art) >= 0) ? r.art : null;
     if (b) { /* our own version of a built-in song: keeps its address, section and picture */
       return {
-        id: b.id, rawId: r.id, base: b.id, orig: b, t: r.title || b.t, by: r.by || b.by, de: b.de, en: b.en, adv: b.adv,
+        id: b.id, rawId: r.id, base: b.id, orig: b, t: r.title || b.t, by: r.by || b.by, de: b.de, en: b.en, adv: b.adv, core: b.core,
         k: b.k, art: art || b.art, v: parseLyrics(r.lyrics), custom: true, edited: true, raw: r
       };
     }
     return {
-      id: 'c-' + r.id, rawId: r.id, t: r.title, by: r.by || '', de: !!r.de, k: r.kind === 's' ? 's' : 'f',
+      id: 'c-' + r.id, rawId: r.id, t: r.title, by: r.by || '', de: !!r.de, core: !r.de && !!r.core, k: r.kind === 's' ? 's' : 'f',
       art: art || window.guessArt(r.title, r.lyrics), v: parseLyrics(r.lyrics), custom: true, raw: r
     };
   }
@@ -149,8 +149,10 @@
     var all = S.builtIn.filter(function (s) { return !overridden[s.id] && !(s.link && customTitles[norm(s.t)]); }).concat(S.custom);
     all.forEach(function (s) { s._k = sortKey(s.t); });
     var cmp = function (a, b) { return a._k < b._k ? -1 : a._k > b._k ? 1 : 0; };
-    S.main = all.filter(function (s) { return !s.de; }).sort(cmp);
+    S.core = all.filter(function (s) { return !s.de && s.core; }).sort(cmp);
+    S.more = all.filter(function (s) { return !s.de && !s.core; }).sort(cmp);
     S.de = all.filter(function (s) { return s.de; }).sort(cmp);
+    S.main = S.core.concat(S.more);
     var n = 1;
     S.main.forEach(function (s) { s.n = n++; });
     S.de.forEach(function (s) { s.n = n++; });
@@ -320,6 +322,7 @@
   /* ---------- list view ---------- */
   var FILTERS = {
     all: function () { return true; },
+    core: function (s) { return !!s.core; },
     lyrics: function (s) { return !!(s.v && s.v.length); },
     link: function (s) { return !(s.v && s.v.length); },
     s: function (s) { return s.k === 's'; },
@@ -359,17 +362,20 @@
         html += '<ul class="list">' + hits.map(function (h) { return row(h.s, snippetFor(h.s, qn, toks), toks); }).join('') + '</ul>';
       }
     } else {
-      var main = S.main.filter(f), de = S.de.filter(f);
-      if (main.length) {
-        html += '<div class="section-head"><h2>Christmas Songs</h2><span class="count">' + main.length + ' songs</span></div><ul class="list">';
+      var core = S.core.filter(f), more = S.more.filter(f), de = S.de.filter(f), main = core.concat(more);
+      var section = function (list, title, note) {
+        var out = '<div class="section-head"><h2>' + title + '</h2><span class="count">' + list.length + ' songs</span></div>' +
+          (note ? '<p class="section-note">' + note + '</p>' : '') + '<ul class="list">';
         var last = '';
-        main.forEach(function (s) {
+        list.forEach(function (s) {
           var L = (s._k[0] || '#').toUpperCase(); if (/[0-9]/.test(L)) L = '#';
-          if (L !== last && S.filter === 'all') { html += '<li class="letter" aria-hidden="true">' + L + '</li>'; last = L; }
-          html += row(s);
+          if (L !== last && list.length > 12) { out += '<li class="letter" aria-hidden="true">' + L + '</li>'; last = L; }
+          out += row(s);
         });
-        html += '</ul>';
-      }
+        return out + '</ul>';
+      };
+      if (core.length) html += section(core, '<span class="star">★</span> The Classics', 'The Christmas songs everyone knows.');
+      if (more.length) html += section(more, 'More Christmas Songs', 'Other carols, hymns, Primary songs and newer favorites.');
       if (de.length) {
         html += '<div class="section-head"><h2>German Carols <small>Deutsche Weihnachtslieder</small></h2><span class="count">' + de.length + '</span></div>' +
           '<ul class="list">' + de.map(function (s) { return row(s); }).join('') + '</ul>';
@@ -512,7 +518,7 @@
       '<div class="field"><label for="f-lyrics">Lyrics</label><textarea id="f-lyrics" maxlength="20000" required placeholder="Paste the lyrics here.">' + esc(r.lyrics) + '</textarea>' +
       '<p class="hint">Leave a blank line between verses. You can label parts like <b>[Verse 1]</b>, <b>[Pre-Chorus]</b>, <b>[Chorus]</b>, <b>[Bridge]</b> or <b>[Outro]</b>; a label with no words under it repeats that part.</p></div>' +
       '<div class="field"><label for="f-by">Written by <span style="font-weight:600;color:var(--ink-soft)">(optional)</span></label><input type="text" id="f-by" maxlength="160" value="' + esc(r.by) + '"></div>' +
-      '<div class="field"' + (baseId ? ' hidden' : '') + '><label for="f-sec">Section</label><select id="f-sec"><option value="main">Christmas Songs</option><option value="de"' + (r.de ? ' selected' : '') + '>German Carols</option></select></div>' +
+      '<div class="field"' + (baseId ? ' hidden' : '') + '><label for="f-sec">Section</label><select id="f-sec"><option value="core"' + (r.core && !r.de ? ' selected' : '') + '>★ The Classics</option><option value="main"' + (!r.core && !r.de ? ' selected' : '') + '>More Christmas Songs</option><option value="de"' + (r.de ? ' selected' : '') + '>German Carols</option></select></div>' +
       '<div class="field"' + (baseId ? ' hidden' : '') + '><label for="f-kind">Kind of song</label><select id="f-kind"><option value="f">Festive / fun</option><option value="s"' + (r.kind === 's' ? ' selected' : '') + '>Sacred / Nativity</option></select></div>' +
       '<div class="field"><label>Picture</label><div class="picks" id="f-picks">' + picks + '</div></div>' +
       pinField +
@@ -549,7 +555,7 @@
         if ($('#f-remember').checked) store('pin', S.pendingPin);
       }
       var btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
-      var raw = { title: title, lyrics: lyrics, by: $('#f-by').value.trim(), art: art, de: $('#f-sec').value === 'de', kind: $('#f-kind').value };
+      var raw = { title: title, lyrics: lyrics, by: $('#f-by').value.trim(), art: art, de: $('#f-sec').value === 'de', core: $('#f-sec').value === 'core', kind: $('#f-kind').value };
       if (base) raw.base = base;
       saveSong(raw, rawId).then(function (saved) {
         return loadCustom().then(function () {

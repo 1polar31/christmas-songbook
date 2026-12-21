@@ -198,7 +198,7 @@ for sid, m in meta.items():
         host, how = WIKI[sid]
         got = from_wiki(sid, host, how) or got
     rec = {'id': sid, 't': m['t'], 'by': m['by'], 'art': m['art'], 'k': m['k']}
-    for opt in ('adv', 'de', 'en'):
+    for opt in ('adv', 'de', 'en', 'core'):
         if opt in m:
             rec[opt] = m[opt]
     if got and got[0]:
@@ -221,6 +221,8 @@ for L in linked:
            'art': L['art'], 'k': L.get('k', 'f'), 'link': L.get('link', 'web')}
     if L.get('q'):
         rec['q'] = L['q']
+    if L.get('core'):
+        rec['core'] = 1
     songs.append(rec)
 
 ids = [s['id'] for s in songs]

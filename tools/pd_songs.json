@@ -17,7 +17,8 @@
 "k": "s",
 "first": [
 "Angels we have heard on high"
-]
+],
+"core": 1
 },
 {
 "id": "angel-gabriel",
@@ -49,7 +50,8 @@
 "first": [
 "Away in a manger, no crib for a bed",
 "Away in a manger, no crib for his bed"
-]
+],
+"core": 1
 },
 {
 "id": "brightest-and-best",
@@ -104,7 +106,8 @@
 "first": [
 "Deck the halls with boughs of holly",
 "Deck the hall with boughs of holly"
-]
+],
+"core": 1
 },
 {
 "id": "ding-dong",
@@ -158,7 +161,8 @@
 "first": [
 "God rest you merry, gentlemen",
 "God rest ye merry, gentlemen"
-]
+],
+"core": 1
 },
 {
 "id": "go-tell-it",
@@ -169,7 +173,8 @@
 "first": [
 "Go, tell it on the mountain",
 "While shepherds kept their watching"
-]
+],
+"core": 1
 },
 {
 "id": "good-christian-men",
@@ -191,7 +196,8 @@
 "first": [
 "Good King Wenceslas looked out",
 "Good King Wenceslas look'd out"
-]
+],
+"core": 1
 },
 {
 "id": "hark-herald",
@@ -202,7 +208,8 @@
 "first": [
 "Hark! the herald angels sing",
 "Hark, the herald angels sing"
-]
+],
+"core": 1
 },
 {
 "id": "wassail",
@@ -213,7 +220,8 @@
 "first": [
 "Here we come a-wassailing",
 "Here we come a wassailing"
-]
+],
+"core": 1
 },
 {
 "id": "huron-carol",
@@ -234,7 +242,8 @@
 "k": "s",
 "first": [
 "I heard the bells on Christmas Day"
-]
+],
+"core": 1
 },
 {
 "id": "i-saw-three-ships",
@@ -244,7 +253,8 @@
 "k": "f",
 "first": [
 "I saw three ships come sailing in"
-]
+],
+"core": 1
 },
 {
 "id": "bleak-midwinter",
@@ -274,7 +284,8 @@
 "k": "s",
 "first": [
 "It came upon the midnight clear"
-]
+],
+"core": 1
 },
 {
 "id": "apple-tree",
@@ -295,7 +306,8 @@
 "first": [
 "Dashing through the snow",
 "Jingle bells, jingle bells"
-]
+],
+"core": 1
 },
 {
 "id": "jolly-old",
@@ -305,7 +317,8 @@
 "k": "f",
 "first": [
 "Jolly old Saint Nicholas"
-]
+],
+"core": 1
 },
 {
 "id": "joy-to-the-world",
@@ -315,7 +328,8 @@
 "k": "s",
 "first": [
 "Joy to the world, the Lord is come"
-]
+],
+"core": 1
 },
 {
 "id": "let-all-mortal-flesh",
@@ -368,7 +382,8 @@
 "k": "f",
 "first": [
 "O Christmas tree, O Christmas tree"
-]
+],
+"core": 1
 },
 {
 "id": "o-come-all-ye",
@@ -379,7 +394,8 @@
 "first": [
 "O come, all ye faithful, joyful and triumphant",
 "O come, all ye faithful"
-]
+],
+"core": 1
 },
 {
 "id": "o-come-emmanuel",
@@ -391,7 +407,8 @@
 "first": [
 "O come, O come, Emmanuel, and ransom captive Israel",
 "O come, O come, Emmanuel"
-]
+],
+"core": 1
 },
 {
 "id": "o-holy-night",
@@ -402,7 +419,8 @@
 "first": [
 "O holy night, the stars are brightly shining",
 "O holy night! the stars are brightly shining"
-]
+],
+"core": 1
 },
 {
 "id": "o-little-town",
@@ -412,7 +430,8 @@
 "k": "s",
 "first": [
 "O little town of Bethlehem"
-]
+],
+"core": 1
 },
 {
 "id": "fathers-love",
@@ -442,7 +461,8 @@
 "k": "s",
 "first": [
 "Once in royal David's city"
-]
+],
+"core": 1
 },
 {
 "id": "patapan",
@@ -498,7 +518,8 @@
 "first": [
 "Silent night, holy night, all is calm, all is bright",
 "Silent night, holy night"
-]
+],
+"core": 1
 },
 {
 "id": "sussex-carol",
@@ -519,7 +540,8 @@
 "first": [
 "The first Noel the angel did say",
 "The first Nowell the angel did say"
-]
+],
+"core": 1
 },
 {
 "id": "holly-and-ivy",
@@ -570,7 +592,8 @@
 "first": [
 "Up on the housetop reindeer pause",
 "Up on the house top reindeer pause"
-]
+],
+"core": 1
 },
 {
 "id": "we-three-kings",
@@ -580,7 +603,8 @@
 "k": "s",
 "first": [
 "We three kings of Orient are"
-]
+],
+"core": 1
 },
 {
 "id": "we-wish-you",
@@ -590,7 +614,8 @@
 "k": "f",
 "first": [
 "We wish you a merry Christmas"
-]
+],
+"core": 1
 },
 {
 "id": "what-child",
@@ -601,7 +626,8 @@
 "first": [
 "What child is this, who, laid to rest",
 "What child is this"
-]
+],
+"core": 1
 },
 {
 "id": "while-shepherds",
@@ -622,7 +648,8 @@
 "first": [
 "On the first day of Christmas",
 "The twelve days of Christmas"
-]
+],
+"core": 1
 },
 {
 "id": "christmas-is-coming",
