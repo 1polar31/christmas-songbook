@@ -6,6 +6,8 @@
 
   function face(x, y, s, opt) {
     s = s || 1; opt = opt || {};
+    if (!opt.char) return '';          /* objects get no face */
+    opt.smile = false; opt.noCheeks = true;
     var dx = 7 * s, r = 2.6 * s, out = '';
     if (opt.sleepy) {
       out += '<path d="M' + (x - dx - 3 * s) + ' ' + y + ' Q' + (x - dx) + ' ' + (y + 3 * s) + ' ' + (x - dx + 3 * s) + ' ' + y + '" fill="none" stroke="' + O + '" stroke-width="' + (1.8 * s) + '" stroke-linecap="round"/>';
@@ -15,8 +17,8 @@
       out += '<circle cx="' + (x - dx + 0.9 * s) + '" cy="' + (y - 0.9 * s) + '" r="' + (0.9 * s) + '" fill="#fff"/><circle cx="' + (x + dx + 0.9 * s) + '" cy="' + (y - 0.9 * s) + '" r="' + (0.9 * s) + '" fill="#fff"/>';
     }
     var cy = opt.cheekY != null ? opt.cheekY : y + 5 * s;
-    out += '<ellipse cx="' + (x - dx - 4 * s) + '" cy="' + cy + '" rx="' + (3.4 * s) + '" ry="' + (2.2 * s) + '" fill="#ff8fa3" opacity=".8"/>';
-    out += '<ellipse cx="' + (x + dx + 4 * s) + '" cy="' + cy + '" rx="' + (3.4 * s) + '" ry="' + (2.2 * s) + '" fill="#ff8fa3" opacity=".8"/>';
+    if (!opt.noCheeks) out += '<ellipse cx="' + (x - dx - 4 * s) + '" cy="' + cy + '" rx="' + (3.4 * s) + '" ry="' + (2.2 * s) + '" fill="#ff8fa3" opacity=".8"/>';
+    if (!opt.noCheeks) out += '<ellipse cx="' + (x + dx + 4 * s) + '" cy="' + cy + '" rx="' + (3.4 * s) + '" ry="' + (2.2 * s) + '" fill="#ff8fa3" opacity=".8"/>';
     if (opt.smile !== false) {
       var sy = opt.smileY != null ? opt.smileY : y + 4 * s;
       out += '<path d="M' + (x - 3 * s) + ' ' + sy + ' Q' + x + ' ' + (sy + 3 * s) + ' ' + (x + 3 * s) + ' ' + sy + '" fill="none" stroke="' + O + '" stroke-width="' + (2 * s) + '" stroke-linecap="round"/>';
@@ -87,7 +89,7 @@
         '<rect x="48" y="12" width="24" height="22" rx="3" fill="#2d2d3a" ' + S + '/>' +
         '<rect x="48" y="26" width="24" height="5" fill="#e63946"/>' +
         '<rect x="41" y="31" width="38" height="6" rx="3" fill="#2d2d3a" ' + S + '/>' +
-        face(60, 45, 0.85, { smileY: 56, cheekY: 51 }) +
+        face(60, 45, 0.85, { char: true }) +
         '<path d="M60 49 L74 52 L60 54 Z" fill="#ff8c1a" ' + S2 + '/>' +
         '<rect x="42" y="61" width="36" height="8" rx="4" fill="#e63946" ' + S + '/>' +
         '<rect x="64" y="65" width="9" height="17" rx="3" fill="#e63946" ' + S + '/>' +
@@ -120,7 +122,7 @@
         '<ellipse cx="64" cy="56" rx="18" ry="9" fill="#fffaf0" ' + S + '/>' +
         '<path d="M56 52 Q64 58 74 52" stroke="#e8dcc6" stroke-width="2" fill="none"/>' +
         '<ellipse cx="44" cy="42" rx="9" ry="2.6" fill="none" stroke="#f7c548" stroke-width="2.6"/>' +
-        '<circle cx="44" cy="54" r="8.5" fill="#ffdcc0" ' + S + '/>' + face(44, 54, 0.5, { sleepy: true });
+        '<circle cx="44" cy="54" r="8.5" fill="#ffdcc0" ' + S + '/>' + face(44, 54, 0.5, { sleepy: true, char: true });
     },
     angel: function () {
       return bg('#efe6ff') +
@@ -131,7 +133,7 @@
         '<circle cx="60" cy="44" r="14" fill="#ffdcc0" ' + S + '/>' +
         '<path d="M46 43 Q47 29 60 29 Q73 29 74 43 Q67 36 60 37 Q53 36 46 43Z" fill="#f7c548" ' + S2 + '/>' +
         '<ellipse cx="60" cy="22" rx="13" ry="4" fill="none" stroke="#f7c548" stroke-width="4"/>' +
-        face(60, 46, 0.72) + sparkle(20, 30, 0.9, '#f7c548') + sparkle(100, 28, 0.8, '#f7c548') + sparkle(102, 92, 0.6, '#f7c548');
+        face(60, 46, 0.72, { char: true }) + sparkle(20, 30, 0.9, '#f7c548') + sparkle(100, 28, 0.8, '#f7c548') + sparkle(102, 92, 0.6, '#f7c548');
     },
     candle: function () {
       return bg('#ffe9e0') +
@@ -189,7 +191,7 @@
         '<ellipse cx="84" cy="48" rx="10" ry="5" transform="rotate(25 84 48)" fill="#c48a5a" ' + S + '/>' +
         '<ellipse cx="60" cy="62" rx="22" ry="25" fill="#c48a5a" ' + S + '/>' +
         '<ellipse cx="60" cy="76" rx="14" ry="10" fill="#f1d3b3" ' + S + '/>' +
-        face(60, 56, 0.9, { smileY: 79, cheekY: 64 }) +
+        face(60, 56, 0.9, { char: true }) +
         '<ellipse cx="60" cy="71" rx="6" ry="4.5" fill="#6b3e26" ' + S2 + '/>' +
         '<path d="M42 92 Q60 100 78 92 L76 100 Q60 106 44 100Z" fill="#3fa34d" ' + S2 + '/>' +
         sparkle(20, 70, 0.7, '#f7c548') + sparkle(100, 72, 0.7, '#f7c548');
@@ -200,7 +202,7 @@
         '<path d="M38 66 Q37 100 60 104 Q83 100 82 66 Q72 78 60 76 Q48 78 38 66 Z" fill="#fff" ' + S + '/>' +
         '<ellipse cx="53" cy="75" rx="8" ry="4.5" fill="#fff" ' + S2 + '/><ellipse cx="67" cy="75" rx="8" ry="4.5" fill="#fff" ' + S2 + '/>' +
         '<circle cx="60" cy="70" r="4" fill="#ff9a9a" ' + S2 + '/>' +
-        face(60, 61, 0.8, { smile: false, cheekY: 66 }) +
+        face(60, 61, 0.8, { char: true }) +
         '<path d="M36 46 Q46 16 72 18 Q90 20 94 40 L86 42 Q82 32 74 30 Q80 40 82 46 Z" fill="#e63946" ' + S + '/>' +
         '<rect x="33" y="42" width="54" height="11" rx="5.5" fill="#fff" ' + S + '/>' +
         '<circle cx="92" cy="45" r="7" fill="#fff" ' + S + '/>' +
@@ -221,7 +223,7 @@
         '<ellipse cx="44" cy="56" rx="8" ry="4.5" transform="rotate(-30 44 56)" fill="#f8dccb" ' + S + '/>' +
         '<ellipse cx="76" cy="56" rx="8" ry="4.5" transform="rotate(30 76 56)" fill="#f8dccb" ' + S + '/>' +
         '<ellipse cx="60" cy="60" rx="13" ry="14" fill="#f8dccb" ' + S + '/>' +
-        blob(tuft, '#ffffff') + face(60, 60, 0.75) + sparkle(22, 30, 0.8, '#f7c548');
+        blob(tuft, '#ffffff') + face(60, 60, 0.75, { char: true }) + sparkle(22, 30, 0.8, '#f7c548');
     },
     crown: function () {
       return bg('#fff4d6') +
@@ -337,7 +339,7 @@
       return bg('#fff1e0') + blob(body, '#c98a4b') +
         '<path d="M31 50 L33 54 L31 58 M89 50 L87 54 L89 58 M42 92 L46 94 L50 92 M70 92 L74 94 L78 92" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
         '<circle cx="60" cy="54" r="3.2" fill="#e63946" ' + S2 + '/><circle cx="60" cy="65" r="3.2" fill="#4cc9f0" ' + S2 + '/>' +
-        face(60, 31, 0.8) + sparkle(20, 24, 0.8, '#e63946') + sparkle(100, 30, 0.7, '#3fa34d') + sparkle(100, 96, 0.6, '#e63946');
+        face(60, 31, 0.8, { char: true }) + sparkle(20, 24, 0.8, '#e63946') + sparkle(100, 30, 0.7, '#3fa34d') + sparkle(100, 96, 0.6, '#e63946');
     },
     dove: function () {
       return bg('#e3f2fd') + dots([[24, 30], [98, 24], [22, 90], [100, 96]], '#fff', 2.4) +
@@ -346,7 +348,7 @@
         '<path d="M32 66 L16 56 L20 68 L14 76 L36 72 Z" fill="#fff" ' + S + '/>' +
         '<path d="M30 66 Q40 46 62 50 Q78 40 88 50 L98 54 L89 60 Q84 76 64 80 Q48 82 30 66Z" fill="#fff" ' + S + '/>' +
         '<path d="M46 62 Q58 34 80 46 Q66 50 60 66 Z" fill="#eef4fb" ' + S + '/>' +
-        '<circle cx="85" cy="53" r="2.4" fill="' + O + '"/><ellipse cx="84" cy="59" rx="3" ry="1.8" fill="#ff8fa3" opacity=".8"/>';
+        '<circle cx="85" cy="53" r="2.4" fill="' + O + '"/>';
     },
     notes: function () {
       return bg('#fdf2e9') +

@@ -105,6 +105,7 @@ input[type=search]::-webkit-search-cancel-button, input[type=search]::-webkit-se
 .chips { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font-size: .86rem; font-weight: 700; cursor: pointer; color: var(--ink-soft); }
+.chip .n { font-weight: 900; opacity: .6; margin-left: 2px; }
 .chip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
 
 /* ---------- Song list ---------- */

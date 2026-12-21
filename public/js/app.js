@@ -60,18 +60,36 @@
     size: store('size') || 1.15
   };
 
+  function builtInById(id) {
+    for (var i = 0; i < S.builtIn.length; i++) if (S.builtIn[i].id === id) return S.builtIn[i];
+    return null;
+  }
   function fromRaw(r) {
+    var b = r.base ? builtInById(r.base) : null;
+    var art = (r.art && window.ART_KEYS.indexOf(r.art) >= 0) ? r.art : null;
+    if (b) { /* our own version of a built-in song: keeps its address, section and picture */
+      return {
+        id: b.id, rawId: r.id, base: b.id, orig: b, t: r.title || b.t, by: r.by || b.by, de: b.de, en: b.en, adv: b.adv,
+        k: b.k, art: art || b.art, v: parseLyrics(r.lyrics), custom: true, edited: true, raw: r
+      };
+    }
     return {
       id: 'c-' + r.id, rawId: r.id, t: r.title, by: r.by || '', de: !!r.de, k: r.kind === 's' ? 's' : 'f',
-      art: (r.art && window.ART_KEYS.indexOf(r.art) >= 0) ? r.art : window.guessArt(r.title, r.lyrics),
-      v: parseLyrics(r.lyrics), custom: true, raw: r
+      art: art || window.guessArt(r.title, r.lyrics), v: parseLyrics(r.lyrics), custom: true, raw: r
     };
+  }
+  /* Turn a song's verses back into plain text for the edit box. */
+  function lyricsToText(v) {
+    return (v || []).map(function (b) {
+      if (b.r) return 'Chorus';
+      return (b.c ? 'Chorus:\n' : '') + b.l.join('\n');
+    }).join('\n\n');
   }
 
   function rebuild() {
-    var customTitles = {};
-    S.custom.forEach(function (c) { customTitles[norm(c.t)] = 1; });
-    var all = S.builtIn.filter(function (s) { return !(s.link && customTitles[norm(s.t)]); }).concat(S.custom);
+    var customTitles = {}, overridden = {};
+    S.custom.forEach(function (c) { if (c.base) overridden[c.base] = 1; else customTitles[norm(c.t)] = 1; });
+    var all = S.builtIn.filter(function (s) { return !overridden[s.id] && !(s.link && customTitles[norm(s.t)]); }).concat(S.custom);
     all.forEach(function (s) { s._k = sortKey(s.t); });
     var cmp = function (a, b) { return a._k < b._k ? -1 : a._k > b._k ? 1 : 0; };
     S.main = all.filter(function (s) { return !s.de; }).sort(cmp);
@@ -94,6 +112,10 @@
       s.enId = match ? match.id : null;
     });
     var c = $('#count'); if (c) c.textContent = S.all.length;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-filter] .n'), function (el) {
+      var f = FILTERS[el.parentNode.getAttribute('data-filter')];
+      el.textContent = f ? S.all.filter(f).length : '';
+    });
   }
 
   /* ---------- custom songs: server API, or this device as a fallback ---------- */
@@ -232,16 +254,17 @@
   /* ---------- list view ---------- */
   var FILTERS = {
     all: function () { return true; },
-    lyrics: function (s) { return !!s.v; },
-    link: function (s) { return !!s.link; },
+    lyrics: function (s) { return !!(s.v && s.v.length); },
+    link: function (s) { return !(s.v && s.v.length); },
     s: function (s) { return s.k === 's'; },
     f: function (s) { return s.k !== 's'; },
     adv: function (s) { return !!s.adv; },
     ours: function (s) { return !!s.custom; }
   };
   function badge(s) {
+    if (s.edited) return '<span class="badge ours">Edited</span>';
     if (s.custom) return '<span class="badge ours">Ours</span>';
-    if (s.link) return '<span class="badge link">Link ↗</span>';
+    if (!(s.v && s.v.length)) return '<span class="badge link">Website ↗</span>';
     return '<span class="badge has-lyrics">Lyrics</span>';
   }
   function row(s, extra, toks) {
@@ -355,15 +378,21 @@
         '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="' + esc(lyricsLink(s)) + '">' +
         (s.link === 'church' ? 'Open on ChurchofJesusChrist.org ↗' : 'Open the lyrics ↗') + '</a>' +
         '<a class="btn ghost" target="_blank" rel="noopener" href="' + esc(videoLink(s)) + '">Sing-along video ↗</a>' +
-        (s.pd ? '<a class="btn green" href="#/add?title=' + encodeURIComponent(s.t) + '">＋ Add the words</a>' : '') + '</div></div>';
+        '<a class="btn green" href="#/edit/' + encodeURIComponent(s.id) + '">✎ Write our own lyrics</a></div></div>';
     }
+    var hasLyrics = !!(s.v && s.v.length);
     html += '<div class="songfoot">';
-    if (s.v) {
-      html += '<div class="btns"><a class="btn ghost small" target="_blank" rel="noopener" href="' + esc(videoLink(s)) + '">▶ Sing-along video ↗</a>';
-      if (s.custom) html += '<a class="btn ghost small" href="#/edit/' + encodeURIComponent(s.id) + '">✎ Edit</a><button class="btn ghost small" data-delete="' + esc(s.id) + '">🗑 Delete</button>';
+    if (hasLyrics) {
+      html += '<div class="btns"><a class="btn ghost small" target="_blank" rel="noopener" href="' + esc(videoLink(s)) + '">▶ Sing-along video ↗</a>' +
+        '<a class="btn ghost small" href="#/edit/' + encodeURIComponent(s.id) + '">✎ Edit lyrics</a>';
+      if (s.edited) html += '<button class="btn ghost small" data-reset="' + esc(s.id) + '">↺ Restore original</button>';
+      else if (s.custom) html += '<button class="btn ghost small" data-delete="' + esc(s.id) + '">🗑 Delete</button>';
       html += '</div>';
     }
-    if (s.src) html += 'Words from <a target="_blank" rel="noopener" href="' + esc(s.src.u) + '">' + esc(s.src.n) + '</a> (public domain).';
+    if (s.edited) {
+      html += 'Our family\'s version' + (s.raw && (s.raw.updated || s.raw.created) ? ', saved ' + new Date(s.raw.updated || s.raw.created).toLocaleDateString() : '') + '.';
+      if (s.orig && s.orig.src) html += ' Original words from <a target="_blank" rel="noopener" href="' + esc(s.orig.src.u) + '">' + esc(s.orig.src.n) + '</a>.';
+    } else if (s.src) html += 'Words from <a target="_blank" rel="noopener" href="' + esc(s.src.u) + '">' + esc(s.src.n) + '</a> (public domain).';
     else if (s.custom) html += 'Added by our family' + (s.raw && s.raw.created ? ' on ' + new Date(s.raw.created).toLocaleDateString() : '') + '.';
     html += '</div>';
     html += '<nav class="pager">' +
@@ -377,30 +406,40 @@
   /* ---------- add / edit form ---------- */
   function renderForm(editId, preset) {
     var s = editId ? S.byId[editId] : null;
-    if (editId && (!s || !s.custom)) { location.hash = '#/'; return; }
-    var r = s ? s.raw : { title: preset || '', lyrics: '', by: '', art: '', de: false, kind: 'f' };
-    document.title = (s ? 'Edit song' : 'Add a song') + ' · Christmas Songbook';
+    if (editId && !s) { location.hash = '#/'; return; }
+    /* baseId = the built-in song this edit replaces (first edit of a built-in song, or our saved version of one) */
+    var baseId = s ? (s.base || (!s.custom ? s.id : null)) : null;
+    var hasLyrics = !!(s && s.v && s.v.length);
+    var r = !s ? { title: preset || '', lyrics: '', by: '', art: '', de: false, kind: 'f' }
+      : s.custom ? s.raw
+      : { title: s.t, lyrics: lyricsToText(s.v), by: s.by || '', art: '', de: !!s.de, kind: s.k };
+    var heading = !s ? 'Add a song' : baseId ? (hasLyrics ? 'Edit lyrics' : 'Write our own lyrics') : 'Edit song';
+    var lead = !s ? 'Type the title and paste the lyrics. The songbook puts it in alphabetical order and gives it a number automatically.'
+      : baseId ? (hasLyrics ? 'Change any words you like. Your version replaces this song in the songbook, keeping its number, and you can always restore the original.'
+        : 'Type or paste the words you sing. They\'ll show right on the song\'s page for everyone, and you can remove them later.')
+      : 'Change the title, words, or picture.';
+    document.title = heading + ' · Christmas Songbook';
     var picks = '<button type="button" class="pick auto" data-art="" aria-pressed="' + (!r.art) + '">Auto</button>' +
       window.ART_KEYS.map(function (k) { return '<button type="button" class="pick" data-art="' + k + '" aria-pressed="' + (r.art === k) + '" title="' + k + '">' + artImg(k, k) + '</button>'; }).join('');
     var note = S.mode === 'server'
-      ? '<div class="note">Songs you add are saved on the family server, so everyone who opens the songbook will see them.</div>'
-      : '<div class="note">This copy of the songbook isn\'t connected to the family server, so songs you add are saved <b>only on this device</b>.</div>';
+      ? '<div class="note">Changes are saved on the family server, so everyone who opens the songbook will see them.</div>'
+      : '<div class="note">This copy of the songbook isn\'t connected to the family server, so changes are saved <b>only on this device</b>.</div>';
     var pinField = (S.mode === 'server' && S.pinRequired)
       ? '<div class="field"><label for="f-pin">Family PIN</label><input type="password" id="f-pin" autocomplete="current-password" value="' + esc(store('pin') || '') + '">' +
         '<label class="check" style="margin-top:8px"><input type="checkbox" id="f-remember" checked> Remember on this device</label></div>'
       : '';
     $('#page').innerHTML =
       '<div class="songbar"><div class="songbar-inner"><a class="iconbtn" href="' + (s ? '#/s/' + encodeURIComponent(s.id) : '#/') + '">← ' + (s ? 'Back to song' : 'Songs') + '</a></div></div>' +
-      '<div class="formwrap"><h1>' + (s ? 'Edit song' : 'Add a song') + '</h1>' +
-      '<p class="lead">Type the title and paste the lyrics. The songbook puts it in alphabetical order and gives it a number automatically.</p>' + note +
+      '<div class="formwrap"><h1>' + esc(heading) + '</h1>' +
+      '<p class="lead">' + esc(lead) + '</p>' + note +
       '<div id="f-err"></div>' +
       '<form id="songform" novalidate>' +
       '<div class="field"><label for="f-title">Song title</label><input type="text" id="f-title" maxlength="120" required value="' + esc(r.title) + '" placeholder="e.g. Mary, Did You Know?"></div>' +
       '<div class="field"><label for="f-lyrics">Lyrics</label><textarea id="f-lyrics" maxlength="20000" required placeholder="Paste the lyrics here.">' + esc(r.lyrics) + '</textarea>' +
       '<p class="hint">Leave a blank line between verses. Start a verse with <b>Chorus:</b> to mark the chorus.</p></div>' +
       '<div class="field"><label for="f-by">Written by <span style="font-weight:600;color:var(--ink-soft)">(optional)</span></label><input type="text" id="f-by" maxlength="160" value="' + esc(r.by) + '"></div>' +
-      '<div class="field"><label for="f-sec">Section</label><select id="f-sec"><option value="main">Christmas Songs</option><option value="de"' + (r.de ? ' selected' : '') + '>German Carols</option></select></div>' +
-      '<div class="field"><label for="f-kind">Kind of song</label><select id="f-kind"><option value="f">Festive / fun</option><option value="s"' + (r.kind === 's' ? ' selected' : '') + '>Sacred / Nativity</option></select></div>' +
+      '<div class="field"' + (baseId ? ' hidden' : '') + '><label for="f-sec">Section</label><select id="f-sec"><option value="main">Christmas Songs</option><option value="de"' + (r.de ? ' selected' : '') + '>German Carols</option></select></div>' +
+      '<div class="field"' + (baseId ? ' hidden' : '') + '><label for="f-kind">Kind of song</label><select id="f-kind"><option value="f">Festive / fun</option><option value="s"' + (r.kind === 's' ? ' selected' : '') + '>Sacred / Nativity</option></select></div>' +
       '<div class="field"><label>Picture</label><div class="picks" id="f-picks">' + picks + '</div></div>' +
       pinField +
       '<div class="formbtns"><button class="btn green" type="submit">' + (s ? 'Save changes' : '＋ Add to songbook') + '</button>' +
@@ -425,19 +464,25 @@
       var err = function (m) { $('#f-err').innerHTML = '<div class="note err">' + esc(m) + '</div>'; window.scrollTo(0, 0); };
       if (!title) return err('Please type the song title.');
       if (!lyrics.trim()) return err('Please paste the lyrics.');
-      if (!s && S.all.some(function (x) { return norm(x.t) === norm(title) && !x.link; })) return err('There\'s already a song called “' + title + '” in the songbook.');
+      var base = baseId, rawId = s && s.custom ? s.rawId : null;
+      if (!s) {
+        var same = S.all.filter(function (x) { return norm(x.t) === norm(title); })[0];
+        if (same && same.v && same.v.length) return err('There\'s already a song called “' + title + '” in the songbook. Open it and tap “Edit lyrics” to change it.');
+        if (same) { base = same.base || same.id; rawId = same.custom ? same.rawId : null; } /* fills in a website-only song */
+      }
       if ($('#f-pin')) {
         S.pendingPin = $('#f-pin').value;
         if ($('#f-remember').checked) store('pin', S.pendingPin);
       }
       var btn = this.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
       var raw = { title: title, lyrics: lyrics, by: $('#f-by').value.trim(), art: art, de: $('#f-sec').value === 'de', kind: $('#f-kind').value };
-      saveSong(raw, s && s.rawId).then(function (saved) {
+      if (base) raw.base = base;
+      saveSong(raw, rawId).then(function (saved) {
         return loadCustom().then(function () {
           rebuild();
-          var ns = S.byId['c-' + saved.id];
-          location.hash = '#/s/' + encodeURIComponent('c-' + saved.id);
-          toast(s ? 'Saved!' : 'Added as No. ' + (ns ? ns.n : '?'));
+          var id = base || 'c-' + saved.id, ns = S.byId[id];
+          location.hash = '#/s/' + encodeURIComponent(id);
+          toast(base || s ? 'Saved!' : 'Added as No. ' + (ns ? ns.n : '?'));
         });
       }).catch(function (x) {
         err(x.message || 'Something went wrong.');
@@ -500,6 +545,17 @@
       if (a) S.listScroll = window.scrollY;
       var sz = e.target.closest('[data-size]');
       if (sz) setSize(+sz.getAttribute('data-size'));
+      var reset = e.target.closest('[data-reset]');
+      if (reset) {
+        var o = S.byId[reset.getAttribute('data-reset')];
+        if (o && o.edited && window.confirm('Go back to the original “' + o.orig.t + '”? Your family\'s version will be removed.')) {
+          if (S.mode === 'server' && S.pinRequired && !store('pin')) {
+            var pp = window.prompt('Family PIN:'); if (pp == null) return; S.pendingPin = pp;
+          }
+          deleteSong(o.rawId).then(loadCustom).then(function () { rebuild(); route(); toast('Original restored'); })
+            .catch(function (x) { toast(x.message || 'Could not restore'); });
+        }
+      }
       var del = e.target.closest('[data-delete]');
       if (del) {
         var s = S.byId[del.getAttribute('data-delete')];

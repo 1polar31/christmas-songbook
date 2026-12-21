@@ -7,6 +7,8 @@ A family Christmas songbook website for singing together on the four Sundays of 
 - **Search bar** that filters as you type, by title, by number, or by words inside the lyrics ("fa la la" finds Deck the Halls)
 - **Full lyrics** for the public-domain carols. Newer songs that are still under copyright show a button that opens their lyrics online.
 - **＋ Add song button:** type a title, paste the lyrics, and the song is filed in alphabetical order with its own number, just like the rest. Songs added this way are saved on the server, so the whole family sees them.
+- **Edit any song:** every song has **✎ Edit lyrics** (or **✎ Write our own lyrics** for songs whose lyrics are on a website). Your family's version replaces that song for everyone and keeps its number; **↺ Restore original** brings the original back.
+- **Filters:** 📖 Lyrics on page, 🔗 Website lyrics, Sacred, Festive, Advent, and songs added or edited by your family
 - A cute drawing for every song, an Advent candle tracker, bigger and smaller text buttons, and works great on phones and TVs
 
 ## Run it on a server (Docker)

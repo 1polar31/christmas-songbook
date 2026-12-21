@@ -73,6 +73,8 @@ function clean(body) {
     de: !!body.de,
     kind: body.kind === 's' ? 's' : 'f'
   };
+  // base = id of a built-in song this is the family's own version of
+  if (typeof body.base === 'string' && /^[a-z0-9-]{1,80}$/.test(body.base)) song.base = body.base;
   if (!song.title) throw new Error('Please type the song title.');
   if (!song.lyrics.trim()) throw new Error('Please paste the lyrics.');
   return song;
@@ -99,15 +101,24 @@ async function api(req, res, url) {
   const list = readSongs();
   try {
     if (req.method === 'POST' && !id) {
+      const data = clean(await readBody(req));
+      const existing = data.base ? list.findIndex((s) => s.base === data.base) : -1;
+      if (existing >= 0) { // only one family version per built-in song: update it
+        list[existing] = Object.assign({}, list[existing], data, { updated: new Date().toISOString() });
+        writeSongs(list);
+        return json(res, 200, { song: list[existing] });
+      }
       if (list.length >= MAX_SONGS) return json(res, 400, { error: 'The songbook is full.' });
-      const song = Object.assign({ id: crypto.randomBytes(6).toString('hex') }, clean(await readBody(req)), { created: new Date().toISOString() });
+      const song = Object.assign({ id: crypto.randomBytes(6).toString('hex') }, data, { created: new Date().toISOString() });
       list.push(song); writeSongs(list);
       return json(res, 201, { song });
     }
     const idx = list.findIndex((s) => s.id === id);
     if (idx < 0) return json(res, 404, { error: 'Song not found.' });
     if (req.method === 'PUT') {
-      list[idx] = Object.assign({}, list[idx], clean(await readBody(req)), { updated: new Date().toISOString() });
+      const data = clean(await readBody(req));
+      if (list[idx].base && !data.base) data.base = list[idx].base;
+      list[idx] = Object.assign({}, list[idx], data, { updated: new Date().toISOString() });
       writeSongs(list);
       return json(res, 200, { song: list[idx] });
     }
