@@ -225,6 +225,24 @@ for L in linked:
         rec['core'] = 1
     songs.append(rec)
 
+# --- Prefer the versions from the family's old songbook site (public-domain songs only; see tools/clean_aha.py) ---
+AHA = os.environ.get('AHA_CLEAN', '/tmp/aha/clean.json')
+if os.path.exists(AHA):
+    aha = json.load(open(AHA))
+    amap = json.load(open(os.path.join(HERE, 'aha_map.json')))
+    url_of = {sid: 'https://www.ah-ha-moment.com/items/' + html.unescape(slug) for slug, sid in amap.items()}
+    url_of['stille-nacht'] = url_of.get('silent-night')
+    by_id = {r['id']: r for r in songs}
+    for sid, text in aha.items():
+        r = by_id.get(sid)
+        if not r or not text.strip():
+            continue
+        for k in ('v', 'link', 'pd'):
+            r.pop(k, None)
+        r['lt'] = text
+        r['src'] = {'n': 'our old songbook site (ah-ha-moment.com)', 'u': url_of.get(sid, 'https://www.ah-ha-moment.com/christmas-songs')}
+    print('using ah-ha-moment versions for', len(aha), 'songs')
+
 ids = [s['id'] for s in songs]
 assert len(ids) == len(set(ids)), 'duplicate ids'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -238,7 +256,8 @@ with open(OUT, 'w', encoding='utf-8') as f:
 for s in songs:
     if 'v' in s:
         verses = [v for v in s['v'] if 'l' in v]
+        if not verses: continue
         flags = ''.join('C' if v.get('c') else ('r' if 'r' in v else 'v') for v in s['v'])
         print(f"{s['id']:24s} {len(verses):2d} blocks [{flags}]  first: {verses[0]['l'][0][:34]!r}  src={s['src']['n']}")
-print('\nWITH LYRICS:', sum(1 for s in songs if 'v' in s), ' LINK ONLY:', sum(1 for s in songs if 'link' in s), ' TOTAL:', len(songs))
+print('\nWITH LYRICS:', sum(1 for s in songs if 'v' in s or 'lt' in s), ' LINK ONLY:', sum(1 for s in songs if 'link' in s), ' TOTAL:', len(songs))
 print('PD songs without a source yet (link for now):', missing)

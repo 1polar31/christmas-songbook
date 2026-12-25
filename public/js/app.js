@@ -60,6 +60,9 @@
     if (m) return { part: partOf(m[1], true), rest: '' };
     return null;
   }
+  function keyOf(lines) {   /* compare verses ignoring case, spaces and punctuation */
+    return lines.map(function (l) { return l.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); }).join('\n');
+  }
   function parseLyrics(text) {
     var lines = String(text || '').replace(/\r/g, '').split('\n');
     var blocks = [], cur = null, labelled = false, heard = {};
@@ -69,6 +72,11 @@
     }
     lines.forEach(function (raw) {
       var line = raw.trim();
+      if (/^~~.*$/.test(line) || /^\((additional (verses|lyrics))\)$/i.test(line)) {   /* "~~ Additional verses ~~" */
+        close();
+        if (!blocks.length || !blocks[blocks.length - 1].divider) blocks.push({ divider: true, lines: [] });
+        return;
+      }
       var lab = line ? labelLine(line) : null;
       if (lab && lab.part) {
         close(); labelled = true;
@@ -85,6 +93,7 @@
     close();
     var out = [], seen = {}, firstLabel = {};
     blocks.forEach(function (b) {
+      if (b.divider) { if (out.length) out.push({ d: 1 }); return; }
       var type = b.part ? b.part.type : null;
       if (!b.lines.length) {                       /* a label on its own = repeat that part */
         if (type && type !== 'Verse') out.push(type === 'Chorus' ? { r: 1 } : { r: 1, t: type });
@@ -92,10 +101,10 @@
       }
       var l = b.lines.slice();
       if (!type) l[0] = l[0].replace(/^\(?\d{1,2}[.)]\s*/, '');
-      var key = (type === 'Verse' ? '' : (type || '')) + '|' + l.join('\n').toLowerCase();
+      var key = (type === 'Verse' ? '' : (type || '')) + '|' + keyOf(l);
       if (type && type !== 'Verse' && seen[key] != null) { out.push(type === 'Chorus' ? { r: 1 } : { r: 1, t: type }); return; }
       if (!labelled) {                             /* no labels: a stanza sung twice is the chorus */
-        var k2 = l.join('\n').toLowerCase();
+        var k2 = keyOf(l);
         if (seen[k2] != null) { out[seen[k2]].c = true; out.push({ r: 1 }); return; }
         seen[k2] = out.length;
       } else seen[key] = out.length;
@@ -103,6 +112,11 @@
       else if (type === 'Verse') out.push(b.part.num ? { l: l, vn: b.part.num } : { l: l });
       else if (type) { out.push({ t: type, l: l }); firstLabel[type] = 1; }
       else out.push({ c: false, l: l });
+    });
+    /* a last chorus with an extra tag line at the end is still the chorus */
+    var ch = out.filter(function (v) { return v.c && v.l; })[0];
+    if (ch) out.forEach(function (v, i) {
+      if (v.l && !v.c && !v.t && v.l.length > ch.l.length && i > out.indexOf(ch) && keyOf(v.l.slice(0, ch.l.length)) === keyOf(ch.l)) { v.c = true; delete v.vn; }
     });
     if (labelled) out.labelled = true;
     return out;
@@ -119,6 +133,7 @@
     for (var i = 0; i < S.builtIn.length; i++) if (S.builtIn[i].id === id) return S.builtIn[i];
     return null;
   }
+  S.builtIn.forEach(function (b) { if (b.lt && !b.v) b.v = parseLyrics(b.lt); });
   function fromRaw(r) {
     var b = r.base ? builtInById(r.base) : null;
     var art = (r.art && window.ART_KEYS.indexOf(r.art) >= 0) ? r.art : null;
@@ -137,6 +152,7 @@
   function lyricsToText(v) {
     var labelled = (v || []).some(function (b) { return b.t || b.vn; });
     return blocksWithRepeats(v || []).map(function (b) {
+      if (b.d) return '~~ Additional verses ~~';
       if (b.r) return '[' + (b.t || 'Chorus') + ']';
       var head = b.c ? '[Chorus]\n' : b.t ? '[' + b.t + ']\n' : b.vn ? '[Verse ' + b.vn + ']\n' : '';
       return head + b.l.join('\n');
@@ -393,7 +409,8 @@
   function blocksWithRepeats(v) {
     /* Old-style songs print the chorus once; show "↻ Chorus" after each later verse.
        Songs with [labels] already spell out their structure, so leave them alone. */
-    if (v.labelled || v.some(function (b) { return b.t || b.vn || (b.r && b.t); })) return v;
+    var chorusCount = v.filter(function (b) { return b.c; }).length;
+    if (chorusCount !== 1 || v.some(function (b) { return b.r || b.t; })) return v;
     var chorusIdx = -1;
     v.forEach(function (b, i) { if (b.c && chorusIdx < 0) chorusIdx = i; });
     if (chorusIdx < 0) return v;
@@ -413,6 +430,7 @@
     var word = de ? 'Refrain' : 'Chorus';
     blocksWithRepeats(v).forEach(function (b) {
       if (b.r) { html += '<span class="repeat">↻ ' + esc(b.t || word) + '</span>'; return; }
+      if (b.d) { html += '<div class="divider"><span>' + (de ? 'Weitere Strophen' : 'Additional verses') + '</span></div>'; return; }
       var lines = b.l.map(esc).join('<br>');
       if (b.c) html += '<div class="verse chorus"><span class="label">' + word + '</span><p>' + lines + '</p></div>';
       else if (b.t) html += '<div class="verse part"><span class="label">' + esc(b.t) + '</span><p>' + lines + '</p></div>';
